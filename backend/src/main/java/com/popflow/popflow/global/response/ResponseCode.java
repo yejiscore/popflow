@@ -22,7 +22,11 @@ public enum ResponseCode {
 
     // 유저
     USER_ALREADY_EXISTS("US001", "이미 등록된 유저입니다.", HttpStatus.CONFLICT),
-    USER_NOT_FOUND("US002", "존재하지 않는 유저입니다.", HttpStatus.NOT_FOUND);
+    USER_NOT_FOUND("US002", "존재하지 않는 유저입니다.", HttpStatus.NOT_FOUND),
+
+    // 시간 슬롯
+    SLOT_NOT_FOUND("SL001", "존재하지 않는 슬롯입니다.", HttpStatus.NOT_FOUND),
+    INVALID_SLOT_TIME("SL002", "슬롯 종료 시간은 시작 시간보다 늦어야 합니다.", HttpStatus.BAD_REQUEST);
 
     private final String code;
     private final String message;
