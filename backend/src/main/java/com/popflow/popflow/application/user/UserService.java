@@ -1,0 +1,43 @@
+package com.popflow.popflow.application.user;
+
+import com.popflow.popflow.domain.user.entity.User;
+import com.popflow.popflow.domain.user.repository.UserRepository;
+import com.popflow.popflow.global.enums.UserRole;
+import com.popflow.popflow.global.exception.BusinessException;
+import com.popflow.popflow.global.response.ResponseCode;
+import com.popflow.popflow.presentation.user.dto.UserCreateRequestDto;
+import com.popflow.popflow.presentation.user.dto.UserCreateResponseDto;
+import lombok.RequiredArgsConstructor;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+@Service
+@RequiredArgsConstructor
+@Transactional(readOnly = true)
+public class UserService {
+
+    private final UserRepository userRepository;
+
+    private final BCryptPasswordEncoder passwordEncoder =
+            new BCryptPasswordEncoder();
+
+    // 생성
+    @Transactional
+    public UserCreateResponseDto createUser(UserCreateRequestDto request) {
+
+        if (userRepository.existsByEmail(request.email())) {
+            throw new BusinessException(ResponseCode.USER_ALREADY_EXISTS);
+        }
+
+        User user = User.builder()
+                .email(request.email())
+                .password(passwordEncoder.encode(request.password()))
+                .role(request.role())
+                .build();
+
+        User savedUser = userRepository.save(user);
+
+        return new UserCreateResponseDto(savedUser.getUserId());
+    }
+}
