@@ -18,7 +18,11 @@ public enum ResponseCode {
     // 팝업스토어
     STORE_NOT_FOUND("ST001", "팝업스토어를 찾을 수 없습니다.", HttpStatus.NOT_FOUND),
     STORE_ALREADY_EXISTS("ST002", "이미 등록된 팝업스토어입니다.", HttpStatus.CONFLICT),
-    INVALID_STORE_DATE("ST003", "팝업스토어 기간이 올바르지 않습니다.", HttpStatus.BAD_REQUEST);
+    INVALID_STORE_DATE("ST003", "팝업스토어 기간이 올바르지 않습니다.", HttpStatus.BAD_REQUEST),
+
+    // 유저
+    USER_ALREADY_EXISTS("US001", "이미 등록된 유저입니다.", HttpStatus.CONFLICT),
+    USER_NOT_FOUND("US002", "존재하지 않는 유저입니다.", HttpStatus.NOT_FOUND);
 
     private final String code;
     private final String message;
