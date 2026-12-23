@@ -12,4 +12,9 @@ public interface SlotRepository extends JpaRepository<Slot, UUID> {
     List<Slot> findAllByStore_StoreIdAndIsDeletedFalse(UUID storeId);
 
     Optional<Slot> findBySlotIdAndIsDeletedFalse(UUID slotId);
+
+    Optional<Slot> findBySlotIdAndStore_StoreIdAndIsDeletedFalse(
+            UUID slotId,
+            UUID storeId
+    );
 }
