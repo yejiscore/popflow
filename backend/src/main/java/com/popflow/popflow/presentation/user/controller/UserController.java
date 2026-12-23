@@ -5,6 +5,7 @@ import com.popflow.popflow.global.response.ApiResponse;
 import com.popflow.popflow.global.response.ResponseCode;
 import com.popflow.popflow.presentation.user.dto.UserCreateRequestDto;
 import com.popflow.popflow.presentation.user.dto.UserCreateResponseDto;
+import com.popflow.popflow.presentation.user.dto.UserDetailResponseDto;
 import com.popflow.popflow.presentation.user.dto.UserListResponseDto;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -13,6 +14,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/users")
@@ -47,6 +49,22 @@ public class UserController {
                         ResponseCode.SUCCESS,
                         "모든 유저 정보를 조회했습니다.",
                         users
+                )
+        );
+    }
+
+    // 상세 조회
+    @GetMapping("/{userId}")
+    public ResponseEntity<ApiResponse<UserDetailResponseDto>> findUser(
+            @PathVariable UUID userId
+    ) {
+        UserDetailResponseDto user = userService.findUser(userId);
+
+        return ResponseEntity.ok(
+                ApiResponse.success(
+                        ResponseCode.SUCCESS,
+                        "유저 정보를 조회했습니다.",
+                        user
                 )
         );
     }

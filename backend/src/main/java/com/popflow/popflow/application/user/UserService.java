@@ -7,6 +7,7 @@ import com.popflow.popflow.global.exception.BusinessException;
 import com.popflow.popflow.global.response.ResponseCode;
 import com.popflow.popflow.presentation.user.dto.UserCreateRequestDto;
 import com.popflow.popflow.presentation.user.dto.UserCreateResponseDto;
+import com.popflow.popflow.presentation.user.dto.UserDetailResponseDto;
 import com.popflow.popflow.presentation.user.dto.UserListResponseDto;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
@@ -14,6 +15,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
@@ -50,5 +52,15 @@ public class UserService {
                 .stream()
                 .map(UserListResponseDto::from)
                 .toList();
+    }
+
+    // 상세 조회
+    public UserDetailResponseDto findUser(UUID userId) {
+        User user = userRepository.findByUserIdAndIsDeletedFalse(userId)
+                .orElseThrow(() ->
+                        new BusinessException(ResponseCode.USER_NOT_FOUND)
+                );
+
+        return UserDetailResponseDto.from(user);
     }
 }
