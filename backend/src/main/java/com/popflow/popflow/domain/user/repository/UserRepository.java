@@ -9,6 +9,7 @@ import java.util.UUID;
 
 public interface UserRepository extends JpaRepository<User, UUID> {
     boolean existsByEmail(String email);
+    boolean existsByEmailAndUserIdNot(String email, UUID userId);
 
     // 탈퇴하지 않은 유저 전체 조회
     List<User> findAllByIsDeletedFalse();

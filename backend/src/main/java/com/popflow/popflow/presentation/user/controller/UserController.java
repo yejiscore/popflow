@@ -3,10 +3,7 @@ package com.popflow.popflow.presentation.user.controller;
 import com.popflow.popflow.application.user.UserService;
 import com.popflow.popflow.global.response.ApiResponse;
 import com.popflow.popflow.global.response.ResponseCode;
-import com.popflow.popflow.presentation.user.dto.UserCreateRequestDto;
-import com.popflow.popflow.presentation.user.dto.UserCreateResponseDto;
-import com.popflow.popflow.presentation.user.dto.UserDetailResponseDto;
-import com.popflow.popflow.presentation.user.dto.UserListResponseDto;
+import com.popflow.popflow.presentation.user.dto.*;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -64,6 +61,23 @@ public class UserController {
                 ApiResponse.success(
                         ResponseCode.SUCCESS,
                         "유저 정보를 조회했습니다.",
+                        user
+                )
+        );
+    }
+
+    // 수정
+    @PatchMapping("/{userId}")
+    public ResponseEntity<ApiResponse<UserUpdateResponseDto>> updateUser(
+            @PathVariable UUID userId,
+            @Valid @RequestBody UserUpdateRequestDto request
+    ) {
+        UserUpdateResponseDto user = userService.updateUser(userId, request);
+
+        return ResponseEntity.ok(
+                ApiResponse.success(
+                        ResponseCode.SUCCESS,
+                        "유저 정보가 수정되었습니다.",
                         user
                 )
         );

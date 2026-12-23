@@ -5,10 +5,7 @@ import com.popflow.popflow.domain.user.repository.UserRepository;
 import com.popflow.popflow.global.enums.UserRole;
 import com.popflow.popflow.global.exception.BusinessException;
 import com.popflow.popflow.global.response.ResponseCode;
-import com.popflow.popflow.presentation.user.dto.UserCreateRequestDto;
-import com.popflow.popflow.presentation.user.dto.UserCreateResponseDto;
-import com.popflow.popflow.presentation.user.dto.UserDetailResponseDto;
-import com.popflow.popflow.presentation.user.dto.UserListResponseDto;
+import com.popflow.popflow.presentation.user.dto.*;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -62,5 +59,36 @@ public class UserService {
                 );
 
         return UserDetailResponseDto.from(user);
+    }
+
+    // 수정
+    @Transactional
+    public UserUpdateResponseDto updateUser(
+            UUID userId,
+            UserUpdateRequestDto request
+    ) {
+        User user = userRepository.findByUserIdAndIsDeletedFalse(userId)
+                .orElseThrow(() ->
+                        new BusinessException(ResponseCode.USER_NOT_FOUND)
+                );
+
+        if (request.email() != null
+                && userRepository.existsByEmailAndUserIdNot(
+                request.email(), userId
+        )) {
+            throw new BusinessException(ResponseCode.USER_ALREADY_EXISTS);
+        }
+
+        String encodedPassword = request.password() != null
+                ? passwordEncoder.encode(request.password())
+                : null;
+
+        user.update(
+                request.email(),
+                encodedPassword,
+                request.role()
+        );
+
+        return UserUpdateResponseDto.from(user);
     }
 }
