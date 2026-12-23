@@ -6,8 +6,10 @@ import org.springframework.http.HttpStatus;
 @Getter
 public enum ResponseCode {
 
-    // 공통
+    // 성공
     SUCCESS("000", "성공적으로 처리됐습니다.", HttpStatus.OK),
+
+    // 공통
     FORBIDDEN("001", "권한이 없습니다.", HttpStatus.FORBIDDEN),
     NOT_FOUND("002", "존재하지 않는 데이터입니다.", HttpStatus.NOT_FOUND),
     DUPLICATE_REQUEST("003", "중복된 요청입니다.", HttpStatus.CONFLICT),
