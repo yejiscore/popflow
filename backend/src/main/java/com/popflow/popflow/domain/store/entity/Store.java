@@ -38,6 +38,9 @@ public class Store extends BaseEntity {
     @Column(nullable = false, length = 20)
     private StoreStatus status;
 
+    @Column(nullable = false)
+    private boolean isDeleted = false;
+
     @Builder
     public Store(
             String name,
@@ -67,5 +70,10 @@ public class Store extends BaseEntity {
         if (location != null) this.location = location;
         if (startDate != null) this.startDate = startDate;
         if (endDate != null) this.endDate = endDate;
+    }
+
+    // 삭제
+    public void delete() {
+        this.isDeleted = true;
     }
 }

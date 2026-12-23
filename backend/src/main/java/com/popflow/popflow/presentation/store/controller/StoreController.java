@@ -86,4 +86,21 @@ public class StoreController {
                 )
         );
     }
+
+    // 삭제
+    @DeleteMapping("/{storeId}")
+    @Operation(summary = "스토어 삭제", description = "팝업스토어를 삭제합니다.")
+    public ResponseEntity<ApiResponse<Void>> deleteStore(
+            @PathVariable UUID storeId
+    ) {
+        storeService.deleteStore(storeId);
+
+        return ResponseEntity.ok(
+                ApiResponse.success(
+                        ResponseCode.SUCCESS,
+                        "팝업스토어가 삭제되었습니다.",
+                        null
+                )
+        );
+    }
 }

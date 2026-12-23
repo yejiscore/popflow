@@ -42,7 +42,7 @@ public class StoreService {
 
     // 전체 조회
     public List<StoreListResponseDto> findAllStores() {
-        return storeRepository.findAll()
+        return storeRepository.findAllByIsDeletedFalse()
                 .stream()
                 .map(StoreListResponseDto::from)
                 .toList();
@@ -50,7 +50,7 @@ public class StoreService {
 
     // 상세 조회
     public StoreDetailResponseDto findStore(UUID storeId) {
-        Store store = storeRepository.findById(storeId)
+        Store store = storeRepository.findByStoreIdAndIsDeletedFalse(storeId)
                 .orElseThrow(() ->
                         new BusinessException(ResponseCode.STORE_NOT_FOUND)
                 );
@@ -72,5 +72,16 @@ public class StoreService {
                 request.startDate(),
                 request.endDate()
         );
+    }
+
+    // 삭제
+    @Transactional
+    public void deleteStore(UUID storeId) {
+        Store store = storeRepository.findByStoreIdAndIsDeletedFalse(storeId)
+                .orElseThrow(() ->
+                        new BusinessException(ResponseCode.STORE_NOT_FOUND)
+                );
+
+        store.delete();
     }
 }
