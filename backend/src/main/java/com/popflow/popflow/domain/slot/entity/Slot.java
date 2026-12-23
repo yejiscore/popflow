@@ -55,6 +55,24 @@ public class Slot extends BaseEntity {
         this.isDeleted = false;
     }
 
+    public void update(
+            LocalDateTime startTime,
+            LocalDateTime endTime,
+            Integer capacity
+    ) {
+        if (startTime != null) {
+            this.startTime = startTime;
+        }
+
+        if (endTime != null) {
+            this.endTime = endTime;
+        }
+
+        if (capacity != null) {
+            this.capacity = capacity;
+        }
+    }
+
     public void delete() {
         this.isDeleted = true;
     }

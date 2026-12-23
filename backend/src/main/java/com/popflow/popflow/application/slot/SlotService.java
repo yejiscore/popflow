@@ -6,13 +6,12 @@ import com.popflow.popflow.domain.store.entity.Store;
 import com.popflow.popflow.domain.store.repository.StoreRepository;
 import com.popflow.popflow.global.exception.BusinessException;
 import com.popflow.popflow.global.response.ResponseCode;
-import com.popflow.popflow.presentation.slot.dto.SlotCreateRequestDto;
-import com.popflow.popflow.presentation.slot.dto.SlotCreateResponseDto;
-import com.popflow.popflow.presentation.slot.dto.SlotDetailResponseDto;
+import com.popflow.popflow.presentation.slot.dto.*;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
 
@@ -74,5 +73,56 @@ public class SlotService {
                 );
 
         return SlotDetailResponseDto.from(slot);
+    }
+
+    // 수정
+    @Transactional
+    public SlotUpdateResponseDto updateSlot(
+            UUID slotId,
+            SlotUpdateRequestDto request
+    ) {
+        Slot slot = slotRepository.findBySlotIdAndIsDeletedFalse(slotId)
+                .orElseThrow(() ->
+                        new BusinessException(ResponseCode.SLOT_NOT_FOUND)
+                );
+
+        LocalDateTime newStartTime = request.startTime() != null
+                ? request.startTime()
+                : slot.getStartTime();
+
+        LocalDateTime newEndTime = request.endTime() != null
+                ? request.endTime()
+                : slot.getEndTime();
+
+        Integer newCapacity = request.capacity() != null
+                ? request.capacity()
+                : slot.getCapacity();
+
+        if (!newEndTime.isAfter(newStartTime)) {
+            throw new BusinessException(ResponseCode.INVALID_SLOT_TIME);
+        }
+
+        if (newCapacity < slot.getReservedCount()) {
+            throw new BusinessException(ResponseCode.INVALID_SLOT_CAPACITY);
+        }
+
+        slot.update(
+                request.startTime(),
+                request.endTime(),
+                request.capacity()
+        );
+
+        return SlotUpdateResponseDto.from(slot);
+    }
+
+    // 삭제
+    @Transactional
+    public void deleteSlot(UUID slotId) {
+        Slot slot = slotRepository.findBySlotIdAndIsDeletedFalse(slotId)
+                .orElseThrow(() ->
+                        new BusinessException(ResponseCode.SLOT_NOT_FOUND)
+                );
+
+        slot.delete();
     }
 }

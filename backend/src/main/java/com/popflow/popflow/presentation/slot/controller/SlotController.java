@@ -3,9 +3,7 @@ package com.popflow.popflow.presentation.slot.controller;
 import com.popflow.popflow.application.slot.SlotService;
 import com.popflow.popflow.global.response.ApiResponse;
 import com.popflow.popflow.global.response.ResponseCode;
-import com.popflow.popflow.presentation.slot.dto.SlotCreateRequestDto;
-import com.popflow.popflow.presentation.slot.dto.SlotCreateResponseDto;
-import com.popflow.popflow.presentation.slot.dto.SlotDetailResponseDto;
+import com.popflow.popflow.presentation.slot.dto.*;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -68,6 +66,39 @@ public class SlotController {
                         ResponseCode.SUCCESS,
                         "예약 슬롯 정보를 조회했습니다.",
                         slot
+                )
+        );
+    }
+
+    // 수정
+    @PatchMapping("/api/slots/{slotId}")
+    public ResponseEntity<ApiResponse<SlotUpdateResponseDto>> updateSlot(
+            @PathVariable UUID slotId,
+            @Valid @RequestBody SlotUpdateRequestDto request
+    ) {
+        SlotUpdateResponseDto slot = slotService.updateSlot(slotId, request);
+
+        return ResponseEntity.ok(
+                ApiResponse.success(
+                        ResponseCode.SUCCESS,
+                        "예약 슬롯 정보가 수정되었습니다.",
+                        slot
+                )
+        );
+    }
+
+    // 삭제
+    @DeleteMapping("/api/slots/{slotId}")
+    public ResponseEntity<ApiResponse<Void>> deleteSlot(
+            @PathVariable UUID slotId
+    ) {
+        slotService.deleteSlot(slotId);
+
+        return ResponseEntity.ok(
+                ApiResponse.success(
+                        ResponseCode.SUCCESS,
+                        "예약 슬롯이 삭제되었습니다.",
+                        null
                 )
         );
     }
