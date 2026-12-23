@@ -6,6 +6,7 @@ import com.popflow.popflow.global.response.ResponseCode;
 import com.popflow.popflow.presentation.store.dto.StoreCreateRequestDto;
 import com.popflow.popflow.presentation.store.dto.StoreDetailResponseDto;
 import com.popflow.popflow.presentation.store.dto.StoreListResponseDto;
+import com.popflow.popflow.presentation.store.dto.StoreUpdateRequestDto;
 import io.swagger.v3.oas.annotations.Operation;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -64,6 +65,24 @@ public class StoreController {
                         ResponseCode.SUCCESS,
                         "팝업스토어 정보를 조회했습니다.",
                         store
+                )
+        );
+    }
+
+    // 수정
+    @PatchMapping("/{storeId}")
+    @Operation(summary = "스토어 수정", description = "팝업스토어 정보를 수정합니다.")
+    public ResponseEntity<ApiResponse<Void>> updateStore(
+            @PathVariable UUID storeId,
+            @RequestBody StoreUpdateRequestDto request
+    ) {
+        storeService.updateStore(storeId, request);
+
+        return ResponseEntity.ok(
+                ApiResponse.success(
+                        ResponseCode.SUCCESS,
+                        "팝업스토어가 수정되었습니다.",
+                        null
                 )
         );
     }

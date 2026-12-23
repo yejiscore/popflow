@@ -8,6 +8,7 @@ import com.popflow.popflow.global.response.ResponseCode;
 import com.popflow.popflow.presentation.store.dto.StoreCreateRequestDto;
 import com.popflow.popflow.presentation.store.dto.StoreDetailResponseDto;
 import com.popflow.popflow.presentation.store.dto.StoreListResponseDto;
+import com.popflow.popflow.presentation.store.dto.StoreUpdateRequestDto;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -54,5 +55,22 @@ public class StoreService {
                         new BusinessException(ResponseCode.STORE_NOT_FOUND)
                 );
         return StoreDetailResponseDto.from(store);
+    }
+
+    // 수정
+    @Transactional
+    public void updateStore(UUID storeId, StoreUpdateRequestDto request) {
+        Store store = storeRepository.findById(storeId)
+                .orElseThrow(() ->
+                        new BusinessException(ResponseCode.STORE_NOT_FOUND)
+                );
+
+        store.update(
+                request.name(),
+                request.description(),
+                request.location(),
+                request.startDate(),
+                request.endDate()
+        );
     }
 }

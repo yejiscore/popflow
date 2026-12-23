@@ -53,4 +53,19 @@ public class Store extends BaseEntity {
         this.endDate = endDate;
         this.status = StoreStatus.UPCOMING;
     }
+
+    // 팝업스토어 수정 (PATCH)
+    public void update(
+            String name,
+            String description,
+            String location,
+            LocalDate startDate,
+            LocalDate endDate
+    ) {
+        if (name != null) this.name = name;
+        if (description != null) this.description = description;
+        if (location != null) this.location = location;
+        if (startDate != null) this.startDate = startDate;
+        if (endDate != null) this.endDate = endDate;
+    }
 }
