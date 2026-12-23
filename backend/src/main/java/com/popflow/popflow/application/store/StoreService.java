@@ -6,6 +6,7 @@ import com.popflow.popflow.domain.store.repository.StoreRepository;
 import com.popflow.popflow.global.exception.BusinessException;
 import com.popflow.popflow.global.response.ResponseCode;
 import com.popflow.popflow.presentation.store.dto.StoreCreateRequestDto;
+import com.popflow.popflow.presentation.store.dto.StoreDetailResponseDto;
 import com.popflow.popflow.presentation.store.dto.StoreListResponseDto;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -38,20 +39,20 @@ public class StoreService {
         return savedStore.getStoreId();
     }
 
-    // 예외 처리
-    public Store findStore(UUID storeId) {
-        return storeRepository.findById(storeId)
-                .orElseThrow(() ->
-                        new BusinessException(ResponseCode.STORE_NOT_FOUND)
-                );
-    }
-
     // 전체 조회
-    @Transactional(readOnly = true)
     public List<StoreListResponseDto> findAllStores() {
         return storeRepository.findAll()
                 .stream()
                 .map(StoreListResponseDto::from)
                 .toList();
+    }
+
+    // 상세 조회
+    public StoreDetailResponseDto findStore(UUID storeId) {
+        Store store = storeRepository.findById(storeId)
+                .orElseThrow(() ->
+                        new BusinessException(ResponseCode.STORE_NOT_FOUND)
+                );
+        return StoreDetailResponseDto.from(store);
     }
 }

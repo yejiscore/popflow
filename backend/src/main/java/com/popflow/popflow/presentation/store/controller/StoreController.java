@@ -4,6 +4,7 @@ import com.popflow.popflow.application.store.StoreService;
 import com.popflow.popflow.global.response.ApiResponse;
 import com.popflow.popflow.global.response.ResponseCode;
 import com.popflow.popflow.presentation.store.dto.StoreCreateRequestDto;
+import com.popflow.popflow.presentation.store.dto.StoreDetailResponseDto;
 import com.popflow.popflow.presentation.store.dto.StoreListResponseDto;
 import io.swagger.v3.oas.annotations.Operation;
 import lombok.RequiredArgsConstructor;
@@ -46,6 +47,23 @@ public class StoreController {
                         ResponseCode.SUCCESS,
                         "모든 팝업스토어 정보를 조회했습니다.",
                         stores
+                )
+        );
+    }
+
+    // 상세 조회
+    @GetMapping("/{storeId}")
+    @Operation(summary = "스토어 상세 조회", description = "특정 스토어의 상세 정보를 조회합니다.")
+    public ResponseEntity<ApiResponse<StoreDetailResponseDto>> findStore(
+            @PathVariable UUID storeId
+    ) {
+        StoreDetailResponseDto store = storeService.findStore(storeId);
+
+        return ResponseEntity.ok(
+                ApiResponse.success(
+                        ResponseCode.SUCCESS,
+                        "팝업스토어 정보를 조회했습니다.",
+                        store
                 )
         );
     }

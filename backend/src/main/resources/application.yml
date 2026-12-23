@@ -2,7 +2,8 @@ spring:
   datasource:
     url: jdbc:postgresql://localhost:5432/popflow
     username: postgres
-    password: ${DB_PASSWORD}
+#    password: 0708
+#    password: ${DB_PASSWORD}
     driver-class-name: org.postgresql.Driver
 
   jpa:
