@@ -57,6 +57,24 @@ public class Reservation extends BaseEntity {
         this.status = ReservationStatus.PROCESSING;
     }
 
+    // 예약 확정
+    public void confirm() {
+        this.status = ReservationStatus.CONFIRMED;
+        this.processedAt = LocalDateTime.now();
+    }
+
+    // 예약 거절
+    public void reject() {
+        this.status = ReservationStatus.REJECTED;
+        this.processedAt = LocalDateTime.now();
+    }
+
+    // 예약 취소 완료
+    public void completeCancel() {
+        this.status = ReservationStatus.CANCELLED;
+        this.processedAt = LocalDateTime.now();
+    }
+
     public void requestCancel() {
         this.status = ReservationStatus.CANCEL_PROCESSING;
     }

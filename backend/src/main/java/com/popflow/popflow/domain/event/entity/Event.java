@@ -46,4 +46,28 @@ public class Event extends BaseEntity {
         this.status = EventStatus.PENDING;
         this.retryCount = 0;
     }
+
+    // 이벤트 처리 시작
+    public void process() {
+        this.status = EventStatus.PROCESSING;
+    }
+
+    // 이벤트 처리 완료
+    public void complete() {
+        this.status = EventStatus.COMPLETED;
+        this.processedAt = LocalDateTime.now();
+    }
+
+    // 이벤트 처리 실패
+    public void fail(String errorMessage) {
+        this.retryCount++;
+        this.errorMessage = errorMessage;
+
+        if (this.retryCount >= 3) {
+            this.status = EventStatus.FAILED;
+            this.processedAt = LocalDateTime.now();
+        } else {
+            this.status = EventStatus.PENDING;
+        }
+    }
 }

@@ -2,6 +2,8 @@ package com.popflow.popflow.domain.slot.entity;
 
 import com.popflow.popflow.domain.store.entity.Store;
 import com.popflow.popflow.global.entity.BaseEntity;
+import com.popflow.popflow.global.exception.BusinessException;
+import com.popflow.popflow.global.response.ResponseCode;
 import jakarta.persistence.*;
 import lombok.AccessLevel;
 import lombok.Builder;
@@ -71,6 +73,29 @@ public class Slot extends BaseEntity {
         if (capacity != null) {
             this.capacity = capacity;
         }
+    }
+
+    // 예약 인원 추가
+    public void reserve(Integer personCount) {
+        if (personCount == null || personCount <= 0) {
+            throw new BusinessException(ResponseCode.INVALID_RESERVED_COUNT);
+        }
+
+        if (this.reservedCount + personCount > this.capacity) {
+            throw new BusinessException(ResponseCode.SLOT_CAPACITY_EXCEEDED);
+        }
+
+        this.reservedCount += personCount;
+    }
+
+    // 예약 인원 차감
+    public void release(Integer personCount) {
+        if (personCount == null || personCount <= 0
+                || this.reservedCount < personCount) {
+            throw new BusinessException(ResponseCode.INVALID_RESERVED_COUNT);
+        }
+
+        this.reservedCount -= personCount;
     }
 
     public void delete() {
