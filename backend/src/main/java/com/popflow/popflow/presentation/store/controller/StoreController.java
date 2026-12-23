@@ -4,10 +4,13 @@ import com.popflow.popflow.application.store.StoreService;
 import com.popflow.popflow.global.response.ApiResponse;
 import com.popflow.popflow.global.response.ResponseCode;
 import com.popflow.popflow.presentation.store.dto.StoreCreateRequestDto;
+import com.popflow.popflow.presentation.store.dto.StoreListResponseDto;
 import io.swagger.v3.oas.annotations.Operation;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.UUID;
 
 @RestController
@@ -29,6 +32,21 @@ public class StoreController {
                 ResponseCode.SUCCESS,
                 "팝업스토어가 등록되었습니다.",
                 storeId
+        );
+    }
+
+    // 전체 조회
+    @GetMapping
+    @Operation(summary = "스토어 전체 조회", description = "등록된 모든 스토어를 조회합니다.")
+    public ResponseEntity<ApiResponse<List<StoreListResponseDto>>> findAllStores() {
+        List<StoreListResponseDto> stores = storeService.findAllStores();
+
+        return ResponseEntity.ok(
+                ApiResponse.success(
+                        ResponseCode.SUCCESS,
+                        "모든 팝업스토어 정보를 조회했습니다.",
+                        stores
+                )
         );
     }
 }
