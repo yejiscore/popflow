@@ -10,23 +10,24 @@ public record ApiResponse<T>(
         T data
 ) {
     public static <T> ApiResponse<T> success(
-            String code, String message, T data
+            ResponseCode responseCode, String message, T data
     ) {
         return ApiResponse.<T>builder()
                 .success(true)
-                .code(code)
+                .code(responseCode.getCode())
                 .message(message)
                 .data(data)
                 .build();
     }
 
+    // 실패 응답
     public static <T> ApiResponse<T> fail(
-            String code, String message
+            ResponseCode responseCode
     ) {
         return ApiResponse.<T>builder()
                 .success(false)
-                .code(code)
-                .message(message)
+                .code(responseCode.getCode())
+                .message(responseCode.getMessage())
                 .data(null)
                 .build();
     }
