@@ -5,11 +5,14 @@ import com.popflow.popflow.global.response.ApiResponse;
 import com.popflow.popflow.global.response.ResponseCode;
 import com.popflow.popflow.presentation.user.dto.UserCreateRequestDto;
 import com.popflow.popflow.presentation.user.dto.UserCreateResponseDto;
+import com.popflow.popflow.presentation.user.dto.UserListResponseDto;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/users")
@@ -30,6 +33,20 @@ public class UserController {
                         ResponseCode.SUCCESS,
                         "회원이 생성되었습니다.",
                         user
+                )
+        );
+    }
+
+    // 전체 조회
+    @GetMapping
+    public ResponseEntity<ApiResponse<List<UserListResponseDto>>> findAllUsers() {
+        List<UserListResponseDto> users = userService.findAllUsers();
+
+        return ResponseEntity.ok(
+                ApiResponse.success(
+                        ResponseCode.SUCCESS,
+                        "모든 유저 정보를 조회했습니다.",
+                        users
                 )
         );
     }

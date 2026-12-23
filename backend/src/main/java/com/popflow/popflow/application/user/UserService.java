@@ -7,10 +7,13 @@ import com.popflow.popflow.global.exception.BusinessException;
 import com.popflow.popflow.global.response.ResponseCode;
 import com.popflow.popflow.presentation.user.dto.UserCreateRequestDto;
 import com.popflow.popflow.presentation.user.dto.UserCreateResponseDto;
+import com.popflow.popflow.presentation.user.dto.UserListResponseDto;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -39,5 +42,13 @@ public class UserService {
         User savedUser = userRepository.save(user);
 
         return new UserCreateResponseDto(savedUser.getUserId());
+    }
+
+    // 전체 조회
+    public List<UserListResponseDto> findAllUsers() {
+        return userRepository.findAllByIsDeletedFalse()
+                .stream()
+                .map(UserListResponseDto::from)
+                .toList();
     }
 }
