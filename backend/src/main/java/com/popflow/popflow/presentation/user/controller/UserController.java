@@ -82,4 +82,20 @@ public class UserController {
                 )
         );
     }
+
+    // 삭제
+    @DeleteMapping("/{userId}")
+    public ResponseEntity<ApiResponse<Void>> deleteUser(
+            @PathVariable UUID userId
+    ) {
+        userService.deleteUser(userId);
+
+        return ResponseEntity.ok(
+                ApiResponse.success(
+                        ResponseCode.SUCCESS,
+                        "회원 탈퇴가 완료되었습니다.",
+                        null
+                )
+        );
+    }
 }

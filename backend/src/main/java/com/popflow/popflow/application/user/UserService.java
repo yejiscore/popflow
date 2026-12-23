@@ -91,4 +91,15 @@ public class UserService {
 
         return UserUpdateResponseDto.from(user);
     }
+
+    // 삭제
+    @Transactional
+    public void deleteUser(UUID userId) {
+        User user = userRepository.findByUserIdAndIsDeletedFalse(userId)
+                .orElseThrow(() ->
+                        new BusinessException(ResponseCode.USER_NOT_FOUND)
+                );
+
+        user.delete();
+    }
 }
