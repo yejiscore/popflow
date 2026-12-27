@@ -3,6 +3,7 @@ package com.popflow.popflow.presentation.user.controller;
 import com.popflow.popflow.application.user.UserService;
 import com.popflow.popflow.global.response.ApiResponse;
 import com.popflow.popflow.global.response.ResponseCode;
+import com.popflow.popflow.presentation.user.docs.UserApiDocs;
 import com.popflow.popflow.presentation.user.dto.*;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -16,11 +17,12 @@ import java.util.UUID;
 @RestController
 @RequestMapping("/api/users")
 @RequiredArgsConstructor
-public class UserController {
+public class UserController implements UserApiDocs {
 
     private final UserService userService;
 
     // 생성
+    @Override
     @PostMapping
     public ResponseEntity<ApiResponse<UserCreateResponseDto>> createUser(
             @Valid @RequestBody UserCreateRequestDto request
@@ -37,6 +39,7 @@ public class UserController {
     }
 
     // 전체 조회
+    @Override
     @GetMapping
     public ResponseEntity<ApiResponse<List<UserListResponseDto>>> findAllUsers() {
         List<UserListResponseDto> users = userService.findAllUsers();
@@ -51,6 +54,7 @@ public class UserController {
     }
 
     // 상세 조회
+    @Override
     @GetMapping("/{userId}")
     public ResponseEntity<ApiResponse<UserDetailResponseDto>> findUser(
             @PathVariable UUID userId
@@ -67,6 +71,7 @@ public class UserController {
     }
 
     // 수정
+    @Override
     @PatchMapping("/{userId}")
     public ResponseEntity<ApiResponse<UserUpdateResponseDto>> updateUser(
             @PathVariable UUID userId,
@@ -84,6 +89,7 @@ public class UserController {
     }
 
     // 삭제
+    @Override
     @DeleteMapping("/{userId}")
     public ResponseEntity<ApiResponse<Void>> deleteUser(
             @PathVariable UUID userId

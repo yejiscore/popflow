@@ -3,6 +3,7 @@ package com.popflow.popflow.presentation.reservation.controller;
 import com.popflow.popflow.application.reservation.ReservationService;
 import com.popflow.popflow.global.response.ApiResponse;
 import com.popflow.popflow.global.response.ResponseCode;
+import com.popflow.popflow.presentation.reservation.docs.ReservationApiDocs;
 import com.popflow.popflow.presentation.reservation.dto.ReservationCreateRequestDto;
 import com.popflow.popflow.presentation.reservation.dto.ReservationCreateResponseDto;
 import com.popflow.popflow.presentation.reservation.dto.ReservationDetailResponseDto;
@@ -18,7 +19,7 @@ import java.util.UUID;
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/api")
-public class ReservationController {
+public class ReservationController implements ReservationApiDocs {
 
     private final ReservationService reservationService;
 

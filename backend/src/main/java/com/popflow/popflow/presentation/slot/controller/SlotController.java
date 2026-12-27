@@ -3,6 +3,7 @@ package com.popflow.popflow.presentation.slot.controller;
 import com.popflow.popflow.application.slot.SlotService;
 import com.popflow.popflow.global.response.ApiResponse;
 import com.popflow.popflow.global.response.ResponseCode;
+import com.popflow.popflow.presentation.slot.docs.SlotApiDocs;
 import com.popflow.popflow.presentation.slot.dto.*;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -16,7 +17,7 @@ import java.util.UUID;
 @RestController
 @RequiredArgsConstructor
 @RequestMapping
-public class SlotController {
+public class SlotController implements SlotApiDocs {
 
     private final SlotService slotService;
 
