@@ -3,6 +3,7 @@ package com.popflow.popflow.presentation.store.controller;
 import com.popflow.popflow.application.store.StoreService;
 import com.popflow.popflow.global.response.ApiResponse;
 import com.popflow.popflow.global.response.ResponseCode;
+import com.popflow.popflow.presentation.store.docs.StoreApiDocs;
 import com.popflow.popflow.presentation.store.dto.StoreCreateRequestDto;
 import com.popflow.popflow.presentation.store.dto.StoreDetailResponseDto;
 import com.popflow.popflow.presentation.store.dto.StoreListResponseDto;
@@ -18,7 +19,7 @@ import java.util.UUID;
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/api/stores")
-public class StoreController {
+public class StoreController implements StoreApiDocs {
 
     private final StoreService storeService;
 
